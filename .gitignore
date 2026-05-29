@@ -1,0 +1,1 @@
+*.pyc\n__pycache__/\ngen/\n*.pb.go\n*_pb2*.py
