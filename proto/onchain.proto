@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package orca;
+
+option go_package = "orca/gen;orcapb";
+
+import "common.proto";
+import "google/protobuf/timestamp.proto";
+
+// This is the richest schema because on-chain data
+// has the most event variety. The EventType enum
+// maps directly to what you'd see on Etherscan/Celo Explorer.
+message OnChainEvent {
+  Asset      asset        = 1;
+  EventType  event_type   = 2;
+  string     tx_hash      = 3;
+  string     from_address = 4;
+  string     to_address   = 5;
+  double     amount_usd   = 6;
+  string     protocol     = 7;  // "uniswap", "ubeswap", "aave"
+  bool       is_whale     = 8;  // true if amount_usd > threshold (configurable)
+  string     notes        = 9;  // human-readable e.g. "Coinbase cold wallet"
+  google.protobuf.Timestamp occurred_at = 10;
+}
+
+enum EventType {
+  EVENT_UNKNOWN          = 0;
+  WALLET_TRANSFER        = 1;  // simple ETH/CELO move
+  DEX_SWAP               = 2;  // trade on Uniswap/Ubeswap
+  WHALE_ACCUMULATION     = 3;  // large wallet buying
+  WHALE_DISTRIBUTION     = 4;  // large wallet selling/dispersing
+  EXCHANGE_INFLOW        = 5;  // moving TO exchange (sell pressure)
+  EXCHANGE_OUTFLOW       = 6;  // moving FROM exchange (accumulation signal)
+  TVL_INCREASE           = 7;  // more capital locked in a protocol
+  TVL_DECREASE           = 8;  // capital leaving a protocol
+  CONTRACT_DEPLOYMENT    = 9;  // new smart contract launched
+  LIQUIDATION            = 10; // leveraged position liquidated
+}
