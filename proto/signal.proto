@@ -5,37 +5,29 @@ package orca;
 option go_package = "orca/gen;orcapb";
 
 import "common.proto";
-import "price.proto";
-import "onchain.proto";
-import "news.proto";
 import "google/protobuf/timestamp.proto";
 
-// The final output of the orchestrator after all agents report.
-// This is what you actually read and act on.
 message Signal {
-  Asset           asset            = 1;
-  SignalDirection direction        = 2;
-  double          strength         = 3;   // 0.0 to 1.0
-  double          confidence       = 4;   // 0.0 to 1.0
-  AgentFinding    price_finding    = 5;
-  AgentFinding    onchain_finding  = 6;
-  AgentFinding    narrative_finding = 7;
-  string          synthesis        = 8;   // human-readable summary
-  google.protobuf.Timestamp generated_at = 9;
+  Asset                     asset             = 1;
+  SignalDirection           direction         = 2;
+  double                    strength          = 3;
+  double                    confidence        = 4;
+  AgentFinding              price_finding     = 5;
+  AgentFinding              onchain_finding   = 6;
+  AgentFinding              narrative_finding = 7;
+  string                    synthesis         = 8;
+  google.protobuf.Timestamp generated_at      = 9;
 }
 
 enum SignalDirection {
-  NEUTRAL  = 0;
-  BULLISH  = 1;
-  BEARISH  = 2;
+  NEUTRAL = 0;
+  BULLISH = 1;
+  BEARISH = 2;
 }
 
-// Each agent reports its finding in this wrapper.
-// Consistent structure means the orchestrator handles
-// all three agents with the same logic.
 message AgentFinding {
-  string agent_id      = 1;  // "price_agent", "onchain_agent", "narrative_agent"
-  double score         = 2;  // agent's own confidence: -1.0 (bearish) to +1.0 (bullish)
-  string summary       = 3;  // what the agent found in plain text
-  repeated string evidence = 4; // specific data points that drove the score
+  string          agent_id = 1;
+  double          score    = 2;
+  string          summary  = 3;
+  repeated string evidence = 4;
 }

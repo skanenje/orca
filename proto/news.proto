@@ -4,27 +4,24 @@ package orca;
 
 option go_package = "orca/gen;orcapb";
 
-import "common.proto";
 import "google/protobuf/timestamp.proto";
 
 message NewsItem {
-  string            title          = 1;
-  string            source         = 2;   // "CryptoPanic", "GDELT", "Reuters"
-  string            url            = 3;
-  string            summary        = 4;
-  repeated string   asset_mentions = 5;   // ["ETH", "CELO"] — assets referenced
-  repeated string   categories     = 6;   // ["regulation", "hack", "adoption"]
-  SentimentScore    sentiment      = 7;
-  bool              is_breaking    = 8;   // high-velocity new story
-  google.protobuf.Timestamp published_at = 9;
+  string                    title          = 1;
+  string                    source         = 2;
+  string                    url            = 3;
+  string                    summary        = 4;
+  repeated string           asset_mentions = 5;
+  repeated string           categories     = 6;
+  SentimentScore            sentiment      = 7;
+  bool                      is_breaking    = 8;
+  google.protobuf.Timestamp published_at   = 9;
 }
 
-// Keeping sentiment as its own message means you can
-// swap the scoring model later without touching NewsItem.
 message SentimentScore {
-  double positive  = 1;  // 0.0 to 1.0
-  double negative  = 2;
-  double neutral   = 3;
-  double compound  = 4;  // net score: positive - negative
-  string model     = 5;  // which model scored this e.g. "vader", "finbert"
+  double positive = 1;
+  double negative = 2;
+  double neutral  = 3;
+  double compound = 4;
+  string model    = 5;
 }

@@ -7,27 +7,22 @@ option go_package = "orca/gen;orcapb";
 import "common.proto";
 import "google/protobuf/timestamp.proto";
 
-// A single price observation for an asset.
-// "Tick" because this can represent a live streaming update
-// not just a historical snapshot.
 message PriceTick {
-  Asset  asset             = 1;
-  double price_usd         = 2;
-  double volume_24h_usd    = 3;
-  double market_cap_usd    = 4;
-  double change_pct_1h     = 5;
-  double change_pct_24h    = 6;
-  double change_pct_7d     = 7;
-  string exchange          = 8;  // "binance", "coinbase", "uniswap-v3"
-  bool   is_anomalous      = 9;  // flagged by Price Agent if vol spike detected
-  google.protobuf.Timestamp observed_at = 10;
+  Asset                     asset          = 1;
+  double                    price_usd      = 2;
+  double                    volume_24h_usd = 3;
+  double                    market_cap_usd = 4;
+  double                    change_pct_1h  = 5;
+  double                    change_pct_24h = 6;
+  double                    change_pct_7d  = 7;
+  string                    exchange       = 8;
+  bool                      is_anomalous   = 9;
+  google.protobuf.Timestamp observed_at    = 10;
 }
 
-// Perpetual futures funding rate — tells you whether
-// longs or shorts are paying premium. Key sentiment indicator.
 message FundingRate {
-  Asset  asset        = 1;
-  double rate         = 2;   // positive = longs paying, bullish excess
-  string exchange     = 3;
+  Asset                     asset       = 1;
+  double                    rate        = 2;
+  string                    exchange    = 3;
   google.protobuf.Timestamp observed_at = 4;
 }

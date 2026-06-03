@@ -4,30 +4,27 @@ package orca;
 
 option go_package = "orca/gen;orcapb";
 
-// Every asset in the system is identified this way.
-// Having a dedicated message means if Celo adds a new chain type,
-// you update ChainType once — not scattered across 4 files.
 message Asset {
-  string symbol    = 1;  // e.g. "ETH", "CELO", "BTC"
-  string name      = 2;  // e.g. "Ethereum"
-  ChainType chain  = 3;  // which blockchain it lives on
-  AssetType type   = 4;  // is it a coin, token, or LP token?
+  string    symbol = 1;
+  string    name   = 2;
+  ChainType chain  = 3;
+  AssetType type   = 4;
 }
 
 enum ChainType {
-  CHAIN_UNKNOWN  = 0;
-  ETHEREUM       = 1;
-  CELO           = 2;
-  BITCOIN        = 3;
-  POLYGON        = 4;
-  ARBITRUM       = 5;  // L2
-  OPTIMISM       = 6;  // L2
-  BASE           = 7;  // L2 — Coinbase's chain
+  CHAIN_UNKNOWN = 0;
+  ETHEREUM      = 1;
+  CELO          = 2;
+  BITCOIN       = 3;
+  POLYGON       = 4;
+  ARBITRUM      = 5;
+  OPTIMISM      = 6;
+  BASE          = 7;
 }
 
 enum AssetType {
-  ASSET_UNKNOWN  = 0;
-  NATIVE_COIN    = 1;  // ETH, BTC, CELO
-  ERC20_TOKEN    = 2;  // USDC, UNI, etc.
-  LP_TOKEN       = 3;  // Uniswap/Ubeswap LP positions
+  ASSET_UNKNOWN = 0;
+  NATIVE_COIN   = 1;
+  ERC20_TOKEN   = 2;
+  LP_TOKEN      = 3;
 }
