@@ -3,6 +3,7 @@
 import grpc
 import warnings
 
+import price_pb2 as price__pb2
 
 GRPC_GENERATED_VERSION = '1.81.0'
 GRPC_VERSION = grpc.__version__
@@ -22,3 +23,120 @@ if _version_not_supported:
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
     )
+
+
+class PriceServiceStub:
+    """Missing associated documentation comment in .proto file."""
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.GetPrices = channel.unary_unary(
+                '/orca.PriceService/GetPrices',
+                request_serializer=price__pb2.PriceRequest.SerializeToString,
+                response_deserializer=price__pb2.PriceResponse.FromString,
+                _registered_method=True)
+        self.StreamPrices = channel.unary_stream(
+                '/orca.PriceService/StreamPrices',
+                request_serializer=price__pb2.PriceRequest.SerializeToString,
+                response_deserializer=price__pb2.PriceTick.FromString,
+                _registered_method=True)
+
+
+class PriceServiceServicer:
+    """Missing associated documentation comment in .proto file."""
+
+    def GetPrices(self, request, context):
+        """Unary: client sends one request, gets one response (batch of ticks)
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def StreamPrices(self, request, context):
+        """Server streaming: client subscribes, server pushes ticks continuously
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_PriceServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'GetPrices': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetPrices,
+                    request_deserializer=price__pb2.PriceRequest.FromString,
+                    response_serializer=price__pb2.PriceResponse.SerializeToString,
+            ),
+            'StreamPrices': grpc.unary_stream_rpc_method_handler(
+                    servicer.StreamPrices,
+                    request_deserializer=price__pb2.PriceRequest.FromString,
+                    response_serializer=price__pb2.PriceTick.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'orca.PriceService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('orca.PriceService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class PriceService:
+    """Missing associated documentation comment in .proto file."""
+
+    @staticmethod
+    def GetPrices(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/orca.PriceService/GetPrices',
+            price__pb2.PriceRequest.SerializeToString,
+            price__pb2.PriceResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StreamPrices(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_stream(
+            request,
+            target,
+            '/orca.PriceService/StreamPrices',
+            price__pb2.PriceRequest.SerializeToString,
+            price__pb2.PriceTick.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

@@ -26,7 +26,7 @@ import common_pb2 as common__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0bprice.proto\x12\x04orca\x1a\x0c\x63ommon.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x89\x02\n\tPriceTick\x12\x1a\n\x05\x61sset\x18\x01 \x01(\x0b\x32\x0b.orca.Asset\x12\x11\n\tprice_usd\x18\x02 \x01(\x01\x12\x16\n\x0evolume_24h_usd\x18\x03 \x01(\x01\x12\x16\n\x0emarket_cap_usd\x18\x04 \x01(\x01\x12\x15\n\rchange_pct_1h\x18\x05 \x01(\x01\x12\x16\n\x0e\x63hange_pct_24h\x18\x06 \x01(\x01\x12\x15\n\rchange_pct_7d\x18\x07 \x01(\x01\x12\x10\n\x08\x65xchange\x18\x08 \x01(\t\x12\x14\n\x0cis_anomalous\x18\t \x01(\x08\x12/\n\x0bobserved_at\x18\n \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"z\n\x0b\x46undingRate\x12\x1a\n\x05\x61sset\x18\x01 \x01(\x0b\x32\x0b.orca.Asset\x12\x0c\n\x04rate\x18\x02 \x01(\x01\x12\x10\n\x08\x65xchange\x18\x03 \x01(\t\x12/\n\x0bobserved_at\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x11Z\x0forca/gen;orcapbb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0bprice.proto\x12\x04orca\x1a\x0c\x63ommon.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x89\x02\n\tPriceTick\x12\x1a\n\x05\x61sset\x18\x01 \x01(\x0b\x32\x0b.orca.Asset\x12\x11\n\tprice_usd\x18\x02 \x01(\x01\x12\x16\n\x0evolume_24h_usd\x18\x03 \x01(\x01\x12\x16\n\x0emarket_cap_usd\x18\x04 \x01(\x01\x12\x15\n\rchange_pct_1h\x18\x05 \x01(\x01\x12\x16\n\x0e\x63hange_pct_24h\x18\x06 \x01(\x01\x12\x15\n\rchange_pct_7d\x18\x07 \x01(\x01\x12\x10\n\x08\x65xchange\x18\x08 \x01(\t\x12\x14\n\x0cis_anomalous\x18\t \x01(\x08\x12/\n\x0bobserved_at\x18\n \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"z\n\x0b\x46undingRate\x12\x1a\n\x05\x61sset\x18\x01 \x01(\x0b\x32\x0b.orca.Asset\x12\x0c\n\x04rate\x18\x02 \x01(\x01\x12\x10\n\x08\x65xchange\x18\x03 \x01(\t\x12/\n\x0bobserved_at\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"4\n\x0cPriceRequest\x12\x0f\n\x07symbols\x18\x01 \x03(\t\x12\x13\n\x0bvs_currency\x18\x02 \x01(\t\"/\n\rPriceResponse\x12\x1e\n\x05ticks\x18\x01 \x03(\x0b\x32\x0f.orca.PriceTick2{\n\x0cPriceService\x12\x34\n\tGetPrices\x12\x12.orca.PriceRequest\x1a\x13.orca.PriceResponse\x12\x35\n\x0cStreamPrices\x12\x12.orca.PriceRequest\x1a\x0f.orca.PriceTick0\x01\x42\x11Z\x0forca/gen;orcapbb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -38,4 +38,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PRICETICK']._serialized_end=334
   _globals['_FUNDINGRATE']._serialized_start=336
   _globals['_FUNDINGRATE']._serialized_end=458
+  _globals['_PRICEREQUEST']._serialized_start=460
+  _globals['_PRICEREQUEST']._serialized_end=512
+  _globals['_PRICERESPONSE']._serialized_start=514
+  _globals['_PRICERESPONSE']._serialized_end=561
+  _globals['_PRICESERVICE']._serialized_start=563
+  _globals['_PRICESERVICE']._serialized_end=686
 # @@protoc_insertion_point(module_scope)
