@@ -26,3 +26,22 @@ message FundingRate {
   string                    exchange    = 3;
   google.protobuf.Timestamp observed_at = 4;
 }
+
+// What the client sends when requesting price data
+message PriceRequest {
+  repeated string symbols = 1;  // e.g. ["bitcoin", "ethereum", "celo"]
+  string          vs_currency = 2;  // "usd"
+}
+
+// What the server returns for a batch request
+message PriceResponse {
+  repeated PriceTick ticks = 1;
+}
+
+service PriceService {
+  // Unary: client sends one request, gets one response (batch of ticks)
+  rpc GetPrices (PriceRequest) returns (PriceResponse);
+
+  // Server streaming: client subscribes, server pushes ticks continuously
+  rpc StreamPrices (PriceRequest) returns (stream PriceTick);
+}
