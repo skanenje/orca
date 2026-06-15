@@ -206,6 +206,104 @@ func (x *FundingRate) GetObservedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// What the client sends when requesting price data
+type PriceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Symbols       []string               `protobuf:"bytes,1,rep,name=symbols,proto3" json:"symbols,omitempty"`                         // e.g. ["bitcoin", "ethereum", "celo"]
+	VsCurrency    string                 `protobuf:"bytes,2,opt,name=vs_currency,json=vsCurrency,proto3" json:"vs_currency,omitempty"` // "usd"
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PriceRequest) Reset() {
+	*x = PriceRequest{}
+	mi := &file_price_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PriceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PriceRequest) ProtoMessage() {}
+
+func (x *PriceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_price_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PriceRequest.ProtoReflect.Descriptor instead.
+func (*PriceRequest) Descriptor() ([]byte, []int) {
+	return file_price_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *PriceRequest) GetSymbols() []string {
+	if x != nil {
+		return x.Symbols
+	}
+	return nil
+}
+
+func (x *PriceRequest) GetVsCurrency() string {
+	if x != nil {
+		return x.VsCurrency
+	}
+	return ""
+}
+
+// What the server returns for a batch request
+type PriceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ticks         []*PriceTick           `protobuf:"bytes,1,rep,name=ticks,proto3" json:"ticks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PriceResponse) Reset() {
+	*x = PriceResponse{}
+	mi := &file_price_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PriceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PriceResponse) ProtoMessage() {}
+
+func (x *PriceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_price_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PriceResponse.ProtoReflect.Descriptor instead.
+func (*PriceResponse) Descriptor() ([]byte, []int) {
+	return file_price_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PriceResponse) GetTicks() []*PriceTick {
+	if x != nil {
+		return x.Ticks
+	}
+	return nil
+}
+
 var File_price_proto protoreflect.FileDescriptor
 
 const file_price_proto_rawDesc = "" +
@@ -229,7 +327,16 @@ const file_price_proto_rawDesc = "" +
 	"\x04rate\x18\x02 \x01(\x01R\x04rate\x12\x1a\n" +
 	"\bexchange\x18\x03 \x01(\tR\bexchange\x12;\n" +
 	"\vobserved_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"observedAtB\x11Z\x0forca/gen;orcapbb\x06proto3"
+	"observedAt\"I\n" +
+	"\fPriceRequest\x12\x18\n" +
+	"\asymbols\x18\x01 \x03(\tR\asymbols\x12\x1f\n" +
+	"\vvs_currency\x18\x02 \x01(\tR\n" +
+	"vsCurrency\"6\n" +
+	"\rPriceResponse\x12%\n" +
+	"\x05ticks\x18\x01 \x03(\v2\x0f.orca.PriceTickR\x05ticks2{\n" +
+	"\fPriceService\x124\n" +
+	"\tGetPrices\x12\x12.orca.PriceRequest\x1a\x13.orca.PriceResponse\x125\n" +
+	"\fStreamPrices\x12\x12.orca.PriceRequest\x1a\x0f.orca.PriceTick0\x01B\x11Z\x0forca/gen;orcapbb\x06proto3"
 
 var (
 	file_price_proto_rawDescOnce sync.Once
@@ -243,23 +350,30 @@ func file_price_proto_rawDescGZIP() []byte {
 	return file_price_proto_rawDescData
 }
 
-var file_price_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_price_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_price_proto_goTypes = []any{
 	(*PriceTick)(nil),             // 0: orca.PriceTick
 	(*FundingRate)(nil),           // 1: orca.FundingRate
-	(*Asset)(nil),                 // 2: orca.Asset
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
+	(*PriceRequest)(nil),          // 2: orca.PriceRequest
+	(*PriceResponse)(nil),         // 3: orca.PriceResponse
+	(*Asset)(nil),                 // 4: orca.Asset
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
 }
 var file_price_proto_depIdxs = []int32{
-	2, // 0: orca.PriceTick.asset:type_name -> orca.Asset
-	3, // 1: orca.PriceTick.observed_at:type_name -> google.protobuf.Timestamp
-	2, // 2: orca.FundingRate.asset:type_name -> orca.Asset
-	3, // 3: orca.FundingRate.observed_at:type_name -> google.protobuf.Timestamp
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	4, // 0: orca.PriceTick.asset:type_name -> orca.Asset
+	5, // 1: orca.PriceTick.observed_at:type_name -> google.protobuf.Timestamp
+	4, // 2: orca.FundingRate.asset:type_name -> orca.Asset
+	5, // 3: orca.FundingRate.observed_at:type_name -> google.protobuf.Timestamp
+	0, // 4: orca.PriceResponse.ticks:type_name -> orca.PriceTick
+	2, // 5: orca.PriceService.GetPrices:input_type -> orca.PriceRequest
+	2, // 6: orca.PriceService.StreamPrices:input_type -> orca.PriceRequest
+	3, // 7: orca.PriceService.GetPrices:output_type -> orca.PriceResponse
+	0, // 8: orca.PriceService.StreamPrices:output_type -> orca.PriceTick
+	7, // [7:9] is the sub-list for method output_type
+	5, // [5:7] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_price_proto_init() }
@@ -274,9 +388,9 @@ func file_price_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_price_proto_rawDesc), len(file_price_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_price_proto_goTypes,
 		DependencyIndexes: file_price_proto_depIdxs,
